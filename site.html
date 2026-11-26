@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Float: pay in naira, straight from your stocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#0b1f3a;--mute:#55657e;--line:#d7dfea;--sun:#f5b400;--sunink:#1a1400;--good:#0f7b55;--bad:#b3261e;--tint:#e6f3ee;--hero:#0b1f3a;--heroink:#f3f6fa;--heromute:#9fb2cc;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08121f;--card:#0f1d31;--ink:#eaf0f8;--mute:#93a3bc;--line:#1e3150;--sun:#ffc21a;--good:#4fd6a4;--bad:#ff8f84;--tint:#12302a;--hero:#0a1a2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08121f;--card:#0f1d31;--ink:#eaf0f8;--mute:#93a3bc;--line:#1e3150;--sun:#ffc21a;--good:#4fd6a4;--bad:#ff8f84;--tint:#12302a;--hero:#0a1a2e;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.1rem}
+.hero{background:var(--hero);color:var(--heroink)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font:800 1.5rem Syne,sans-serif}
+.pill{background:var(--sun);color:var(--sunink);padding:.45rem 1rem;border-radius:999px;font-weight:600;text-decoration:none}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem 0 3rem}
+.heroin>*,.two>*{min-width:0}
+.f,select{min-width:0;text-overflow:ellipsis}
+h1{font-size:clamp(2.2rem,7vw,3.9rem);line-height:1.02;font-weight:800}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{color:var(--heromute);font-size:1.1rem;max-width:30rem;margin:1rem 0 .5rem}
+.fine{color:var(--heromute);font-size:.88rem}
+.coin{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}}
+@media(min-width:56rem){.heroin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:3rem 0 4rem}}
+.slip{background:var(--card);color:var(--ink);border-radius:20px;padding:1.25rem;box-shadow:0 24px 48px -24px rgba(0,0,0,.55)}
+.slip h2{font-size:1rem;font-weight:700;color:var(--mute)}
+.amtrow{display:flex;align-items:baseline;gap:.3rem;margin:.25rem 0 .5rem}
+.amtrow span{font:800 2.6rem/1 Syne,sans-serif;color:var(--sun)}
+.amt{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:800 2.6rem/1.1 Syne,sans-serif;outline:none;padding:0}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;cursor:pointer}
+label{display:block;font-size:.85rem;color:var(--mute);margin:.85rem 0 .25rem}
+select,.f{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.65rem .75rem}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+dl{margin:.9rem 0 0;display:grid;grid-template-columns:1fr auto;gap:.3rem .75rem;font-size:.95rem}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.checks{list-style:none;margin:.9rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:.6rem;padding:.3rem 0;font-size:.95rem}
+.mark{flex:none;width:1.2rem;height:1.2rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--tint);color:var(--good);margin-top:.15rem}
+.fail .mark{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.why{display:block;color:var(--bad);font-size:.85rem}
+.go{width:100%;margin-top:.9rem;border:0;border-radius:14px;padding:1rem;font:800 1.05rem Syne,sans-serif;background:var(--sun);color:var(--sunink);cursor:pointer}
+.go[disabled]{opacity:.45;cursor:not-allowed}
+#msg{min-height:1.3em;margin:.5rem 0 0;font-size:.92rem;color:var(--good)}
+details{margin-top:.5rem}summary{cursor:pointer;font-weight:600;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+.tog{display:flex;gap:.5rem;align-items:center;margin-top:.7rem;color:var(--ink)}
+section.s{padding:3.5rem 0 0}
+h2.t{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;font-weight:800;margin-bottom:1.25rem}
+.steps{display:grid;gap:1rem;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--sun);padding-top:.75rem}
+.steps li::before{content:counter(s);font:800 2rem Syne,sans-serif;color:var(--sun);display:block;line-height:1}
+.steps b{display:block;font:700 1.15rem Syne,sans-serif;margin:.3rem 0 .15rem}
+.steps span{color:var(--mute)}
+@media(min-width:48rem){.steps{grid-template-columns:repeat(3,1fr);gap:1.5rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:.85rem;padding-bottom:.4rem}
+td{padding:.55rem 0;border-top:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}
+.tot{display:flex;justify-content:space-between;margin-top:.6rem;font:800 1.2rem Syne,sans-serif}
+.rc{border-left:4px solid var(--sun);padding:.2rem 0 .2rem .7rem;margin-top:.7rem;font-size:.92rem}
+.ref{list-style:none;padding:0;margin:0}.ref li{padding:.7rem 0;border-top:1px solid var(--line)}.ref li:first-child{border-top:0}
+.ref b{font-weight:600}.ref span{display:block;color:var(--mute);font-size:.92rem}
+.lead{color:var(--mute);max-width:34rem;margin:0 0 1.25rem}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="top">
+<a class="brand" href="#top" aria-label="Float home">
+<svg class="coin" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f5b400"/><path d="M0 23Q5 19.5 10 23T20 23T30 23T40 23V40H0Z" fill="#2f6db5"/></svg>float</a>
+<a class="pill" href="#try">Try a payment</a>
+</div>
+<div class="heroin" id="top">
+<div>
+<h1>Pay in naira.<br><em>Keep your stocks</em> until you do.</h1>
+<p class="lede">Float turns tokenized stocks on Base into exact naira payments. It sells only what the payment needs and sends the rest back to you.</p>
+<p class="fine">Live simulation with illustrative prices. Nothing here touches Base yet.</p>
+</div>
+<div class="slip" id="try">
+<h2>They receive exactly</h2>
+<div class="amtrow"><span aria-hidden="true">₦</span><input id="amt" class="amt" inputmode="numeric" value="50,000" aria-label="Naira amount"></div>
+<div class="chips" id="chips"></div>
+<label for="stock">Pay from</label><select id="stock"></select>
+<label for="to">Recipient address</label><input id="to" class="f" value="0xB0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0" spellcheck="false" autocomplete="off">
+<dl id="quote"></dl>
+<ul class="checks" id="checks"></ul>
+<button class="go" id="go" type="button">Pay</button>
+<p id="msg" role="status" aria-live="polite"></p>
+<details><summary>Change the market</summary>
+<div class="grid2">
+<div><label for="px">Stock price (USD)</label><input id="px" class="f" type="number" min="1" value="180"></div>
+<div><label for="fx">Naira per USD</label><input id="fx" class="f" type="number" min="1" value="1500"></div>
+<div><label for="depth">cNGN pool depth (USD)</label><input id="depth" class="f" type="number" min="1" value="20000"></div>
+<div><label for="tol">Your limit (% extra stock)</label><input id="tol" class="f" type="number" min="0" max="50" value="5"></div>
+</div>
+<label class="tog"><input type="checkbox" id="wk"> Weekend, US markets closed</label>
+<label class="tog"><input type="checkbox" id="pz"> Issuer paused this token</label>
+</details>
+</div>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section class="s">
+<h2 class="t">How a payment works</h2>
+<ol class="steps">
+<li><b>Set the amount in naira</b><span>You type what the other person should get. No converting in your head.</span></li>
+<li><b>Float checks first</b><span>Your price limit, the token’s status and your balance are verified before a single share moves.</span></li>
+<li><b>One transaction</b><span>Just enough stock is sold, the exact naira lands, unused stock comes back, and you get a receipt.</span></li>
+</ol>
+</section>
+
+<section class="s two">
+<div>
+<h2 class="t">Your wallet is your account</h2>
+<p class="lead">There is no sign-up and no password. You sign in with a Base Account passkey, and Float reads your holdings and receipts straight from the chain. We hold nothing, so there is nothing to freeze.</p>
+</div>
+<div class="card">
+<table><thead><tr><th>Holding</th><th>Units</th><th>Value</th></tr></thead><tbody id="port"></tbody></table>
+<div class="tot"><span>Total</span><span id="total"></span></div>
+<div id="rcpts"></div>
+<p class="fine" style="color:var(--mute);margin:.7rem 0 0" id="empty">Sample wallet. Pay above and watch it update.</p>
+</div>
+</section>
+
+<section class="s">
+<h2 class="t">What Float refuses to do</h2>
+<ul class="ref">
+<li><b>Sell past your limit.</b><span>If the swap needs more stock than the limit you set, the payment reverts and nothing is sold.</span></li>
+<li><b>Short-change the recipient.</b><span>The contract measures what arrived. Less than the exact amount undoes the whole payment.</span></li>
+<li><b>Keep your leftovers.</b><span>Anything pulled but not needed goes back to your wallet in the same transaction.</span></li>
+<li><b>Ignore a paused token.</b><span>If the issuer has paused the stock, Float stops before it touches your funds.</span></li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Float is an experiment for Base’s Stocks Maxxing Season. Tokenized stocks are not available to US persons. This is not financial advice.</div></footer>
+
+<script>
+const stocks={NVDAc:{bal:2.5},AAPLc:{bal:4},TSLAc:{bal:1.2}},price={NVDAc:1,AAPLc:1.28,TSLAc:1.83};
+const $=id=>document.getElementById(id),sel=$('stock'),nf=n=>'₦'+Math.round(n).toLocaleString('en-NG'),num=id=>parseFloat($(id).value)||0;
+const FEE=.006,WKND=.015;
+Object.keys(stocks).forEach(k=>sel.add(new Option(k,k)));
+[5000,20000,50000,150000].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=nf(v);b.onclick=()=>{$('amt').value=v.toLocaleString('en-US');render()};$('chips').append(b)});
+const px=s=>num('px')*price[s];
+function calc(){
+  const s=sel.value,naira=parseFloat($('amt').value.replace(/,/g,''))||0,usd=naira/num('fx');
+  const fair=usd/px(s),impact=Math.min(.25,usd/Math.max(1,num('depth'))*.5),cost=FEE+impact+($('wk').checked?WKND:0);
+  const actual=fair*(1+cost),maxIn=fair*(1+num('tol')/100),bal=stocks[s].bal,addr=/^0x[0-9a-fA-F]{40}$/.test($('to').value.trim());
+  const checks=[
+    [!$('pz').checked,'Token is not paused','The issuer paused this token, so transfers would fail.'],
+    [addr,'Recipient address is valid','Enter a full 0x address of 42 characters.'],
+    [naira>0,'Amount is above zero','Enter a naira amount.'],
+    [maxIn<=bal,'You hold enough stock','Your limit could pull '+maxIn.toFixed(4)+' '+s+' but you hold '+bal+'.'],
+    [actual<=maxIn,'Price is inside your limit','The swap needs '+((actual/fair-1)*100).toFixed(1)+'% extra stock, above your '+num('tol')+'% limit.']];
+  return{s,naira,actual,maxIn,cost,checks,ok:checks.every(c=>c[0])};
+}
+function render(){
+  const c=calc();
+  $('quote').innerHTML=`<dt>Recipient gets</dt><dd><b>${nf(c.naira)}</b> in cNGN</dd><dt>You sell about</dt><dd>${c.actual.toFixed(5)} ${c.s}</dd><dt>Most it can pull</dt><dd>${c.maxIn.toFixed(5)} ${c.s}</dd><dt>Swap cost</dt><dd>${(c.cost*100).toFixed(2)}%</dd>`;
+  $('checks').innerHTML=c.checks.map(k=>`<li class="${k[0]?'':'fail'}"><span class="mark" aria-hidden="true">${k[0]?'✓':'✕'}</span><span>${k[1]}${k[0]?'':'<span class="why">'+k[2]+'</span>'}</span></li>`).join('');
+  $('go').disabled=!c.ok;$('go').textContent=c.ok?'Pay '+nf(c.naira):'Fix the checks to pay';
+  let tot=0;$('port').innerHTML=Object.keys(stocks).map(k=>{const v=stocks[k].bal*px(k)*num('fx');tot+=v;return`<tr><td>${k}</td><td>${stocks[k].bal.toFixed(4)}</td><td>${nf(v)}</td></tr>`}).join('');
+  $('total').textContent=nf(tot);
+}
+$('go').onclick=()=>{
+  const c=calc();if(!c.ok)return;
+  stocks[c.s].bal=+(stocks[c.s].bal-c.actual).toFixed(8);
+  const id='0x'+Array.from({length:10},()=>Math.floor(Math.random()*16).toString(16)).join(''),d=document.createElement('div');
+  d.className='rc';d.innerHTML=`<b>${nf(c.naira)}</b> sent to ${$('to').value.slice(0,6)}…${$('to').value.slice(-4)}<br>Sold ${c.actual.toFixed(5)} ${c.s}, ${(c.maxIn-c.actual).toFixed(5)} returned. Simulated ${id}…`;
+  $('rcpts').prepend(d);$('empty').hidden=true;$('msg').textContent='Paid. See your wallet below.';render();
+};
+['amt','to','px','fx','depth','tol','wk','pz','stock'].forEach(i=>$(i).addEventListener('input',()=>{$('msg').textContent='';render()}));
+render();
+</script>
+</body>
+</html>
