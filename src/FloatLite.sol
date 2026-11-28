@@ -4,7 +4,7 @@ pragma solidity ^0.8.24;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import {ISwapAdapter, IB20Pausable} from "./Float.sol";
+import {ISwapAdapter, assertNotPaused} from "./Float.sol";
 
 /// Float Lite: the payer signs each payment. No permissions, no stored policy.
 /// Pull maxIn stock -> swap for exactly cngnOut -> deliver -> refund the rest -> receipt.
@@ -38,9 +38,7 @@ contract FloatLite is ReentrancyGuard {
     {
         require(block.timestamp <= deadline, "expired");
         require(recipient != address(0) && cngnOut > 0 && maxIn > 0, "bad args");
-        try IB20Pausable(stock).isPaused() returns (bool paused) {
-            require(!paused, "token paused");
-        } catch {}
+        assertNotPaused(stock);
 
         IERC20 s = IERC20(stock);
         s.safeTransferFrom(msg.sender, address(this), maxIn);

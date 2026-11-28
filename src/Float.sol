@@ -35,6 +35,13 @@ interface IB20Pausable {
     function isPaused() external view returns (bool);
 }
 
+/// Tolerant pause probe. B20 tokens are precompiles whose pause interface may differ from my assumption,
+/// so a missing or odd response never blocks a payment. Only a clear `true` does.
+function assertNotPaused(address token) view {
+    (bool ok, bytes memory ret) = token.staticcall(abi.encodeWithSelector(IB20Pausable.isPaused.selector));
+    if (ok && ret.length == 32 && abi.decode(ret, (bool))) revert("token paused");
+}
+
 /// Float: pay an exact cNGN (naira) amount from a tokenized stock, non-custodially.
 /// The account owner sets the policy on-chain; the spend permission only bounds the pull.
 contract Float is ReentrancyGuard {
@@ -127,9 +134,7 @@ contract Float is ReentrancyGuard {
         require(allowedPayee[p.account][recipient], "payee not allowed");
         require(cngnOut > 0, "zero amount");
         require(cngnOut <= pol.maxPerPayment, "per-payment cap");
-        try IB20Pausable(p.token).isPaused() returns (bool paused) {
-            require(!paused, "token paused");
-        } catch {}
+        assertNotPaused(p.token);
 
         Usage memory u = usage[p.account][p.token];
         if (block.timestamp >= uint256(u.windowStart) + pol.period) {
