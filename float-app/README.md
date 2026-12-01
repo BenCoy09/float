@@ -1,6 +1,8 @@
 # Float web app
 
-One file: index.html. No build step.
+Two files, no build step:
+- `index.html` is the landing page (with a simulated calculator).
+- `app.html` is the real app (wallet, live quotes, pay, requests, split bills, receipts, activity).
 
 ## 1. Deploy the contracts (from ~/float)
 ```
@@ -14,7 +16,7 @@ forge script script/DeployLite.s.sol --rpc-url https://mainnet.base.org --accoun
 Note the FloatLite address and the block number it was deployed in (shown in the broadcast output).
 
 ## 2. Configure
-In index.html, find `const CFG` and set `float:"0xYourFloatLite"` and `deployBlock:12345678`.
+In app.html, find `const CFG` and set `float:"0xYourFloatLite"` and `deployBlock:12345678`.
 
 ## 3. Host free
 Cloudflare Pages or Vercel: create a project and upload this folder. Or `npx vercel` inside it.
@@ -22,6 +24,8 @@ Cloudflare Pages or Vercel: create a project and upload this folder. Or `npx ver
 ## Notes
 - Quotes read live pool prices from Base, and work before deploy. Payments switch on once `float` is set.
 - Approves only the maximum for each payment, never unlimited.
-- Pay flow is approve then pay (two wallet prompts). Batching them with EIP-5792 and adding a Builder Code are the next upgrades.
+- One-tap pay: wallets that support EIP-5792 atomic batching (Base Account / Coinbase Smart Wallet) confirm approve and pay once. Other wallets get two prompts, with a dry-run before the second.
+- Builder Code: register at base.dev, copy the Encoded String, and paste it into `builderSuffix` in app.html so Base can attribute your activity.
+- The batched path cannot dry-run the payment first, because the approval is not yet on chain. The wallet's own simulation covers it.
 - Replace the ethers CDN link with a local copy of ethers.umd.min.js if you want zero third-party dependencies.
 - Not audited. Keep amounts small.

@@ -4,270 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Float: pay in naira, straight from your stocks</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='17' r='11' fill='%23f5b400'/%3E%3Cpath d='M0 23Q5 19.5 10 23T20 23T30 23T40 23V40H0Z' fill='%232f6db5'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fa;--card:#fff;--ink:#0b1f3a;--mute:#55657e;--line:#d7dfea;--sun:#f5b400;--sunink:#1a1400;--good:#0f7b55;--bad:#b3261e;--tint:#e6f3ee;--hero:#0b1f3a;--heroink:#f3f6fa;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#08121f;--card:#0f1d31;--ink:#eaf0f8;--mute:#93a3bc;--line:#1e3150;--sun:#ffc21a;--good:#4fd6a4;--bad:#ff8f84;--tint:#12302a;--hero:#0a1a2e;color-scheme:dark}}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-h1,h2,.big{font-family:Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-.hero{background:var(--hero);color:var(--heroink);padding-bottom:5.5rem}
-.wrap{max-width:30rem;margin:0 auto;padding:0 1rem}
+:root{--bg:#f3f6fa;--card:#fff;--ink:#0b1f3a;--mute:#55657e;--line:#d7dfea;--sun:#f5b400;--sunink:#1a1400;--good:#0f7b55;--bad:#b3261e;--tint:#e6f3ee;--hero:#0b1f3a;--heroink:#f3f6fa;--heromute:#9fb2cc;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08121f;--card:#0f1d31;--ink:#eaf0f8;--mute:#93a3bc;--line:#1e3150;--sun:#ffc21a;--good:#4fd6a4;--bad:#ff8f84;--tint:#12302a;--hero:#0a1a2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08121f;--card:#0f1d31;--ink:#eaf0f8;--mute:#93a3bc;--line:#1e3150;--sun:#ffc21a;--good:#4fd6a4;--bad:#ff8f84;--tint:#12302a;--hero:#0a1a2e;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Syne,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.1rem}
+.hero{background:var(--hero);color:var(--heroink)}
 .top{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
-.brand{display:flex;align-items:center;gap:.5rem;font:800 1.5rem Syne,sans-serif}
-button,input,select{font:inherit;color:inherit}
-.pill{background:var(--sun);color:var(--sunink);border:0;padding:.45rem 1rem;border-radius:999px;font-weight:600;cursor:pointer}
-.lede{color:#9fb2cc;margin:.75rem 0 0}
-h1{font-size:2rem;line-height:1.05;font-weight:800}h1 em{font-style:normal;color:var(--sun)}
-main{margin-top:-4.25rem}
-.card{background:var(--card);border-radius:20px;padding:1.1rem;box-shadow:0 24px 48px -24px rgba(0,0,0,.5)}
-.tabs{display:flex;gap:.25rem;margin-bottom:.9rem;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;background:none;border:0;padding:.6rem 0;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--sun)}
-label{display:block;font-size:.85rem;color:var(--mute);margin:.8rem 0 .25rem}
-.f{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}
-.amtrow{display:flex;align-items:baseline;gap:.3rem}.amtrow span{font:800 2.4rem/1 Syne,sans-serif;color:var(--sun)}
-.amt{flex:1;min-width:0;border:0;background:transparent;font:800 2.4rem/1.1 Syne,sans-serif;outline:none;padding:0}
-.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;cursor:pointer}
+.brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font:800 1.5rem Syne,sans-serif}
+.pill{background:var(--sun);color:var(--sunink);padding:.45rem 1rem;border-radius:999px;font-weight:600;text-decoration:none}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem 0 3rem}
+.heroin>*,.two>*{min-width:0}
+.f,select{min-width:0;text-overflow:ellipsis}
+h1{font-size:clamp(2.2rem,7vw,3.9rem);line-height:1.02;font-weight:800}
+h1 em{font-style:normal;color:var(--sun)}
+.lede{color:var(--heromute);font-size:1.1rem;max-width:30rem;margin:1rem 0 .5rem}
+.fine{color:var(--heromute);font-size:.88rem}
+.coin{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}}
+@media(min-width:56rem){.heroin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:3rem 0 4rem}}
+.slip{background:var(--card);color:var(--ink);border-radius:20px;padding:1.25rem;box-shadow:0 24px 48px -24px rgba(0,0,0,.55)}
+.slip h2{font-size:1rem;font-weight:700;color:var(--mute)}
+.amtrow{display:flex;align-items:baseline;gap:.3rem;margin:.25rem 0 .5rem}
+.amtrow span{font:800 2.6rem/1 Syne,sans-serif;color:var(--sun)}
+.amt{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:800 2.6rem/1.1 Syne,sans-serif;outline:none;padding:0}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;cursor:pointer}
+label{display:block;font-size:.85rem;color:var(--mute);margin:.85rem 0 .25rem}
+select,.f{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.65rem .75rem}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-dl{display:grid;grid-template-columns:1fr auto;gap:.3rem .75rem;margin:.9rem 0 0;font-size:.95rem}dt{color:var(--mute)}dd{margin:0;text-align:right}
-.note{font-size:.85rem;color:var(--mute)}.warn{color:var(--bad)}.ok{color:var(--good)}
+dl{margin:.9rem 0 0;display:grid;grid-template-columns:1fr auto;gap:.3rem .75rem;font-size:.95rem}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.checks{list-style:none;margin:.9rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:.6rem;padding:.3rem 0;font-size:.95rem}
+.mark{flex:none;width:1.2rem;height:1.2rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--tint);color:var(--good);margin-top:.15rem}
+.fail .mark{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.why{display:block;color:var(--bad);font-size:.85rem}
 .go{width:100%;margin-top:.9rem;border:0;border-radius:14px;padding:1rem;font:800 1.05rem Syne,sans-serif;background:var(--sun);color:var(--sunink);cursor:pointer}
 .go[disabled]{opacity:.45;cursor:not-allowed}
-.tog{display:flex;gap:.5rem;align-items:flex-start;margin-top:.8rem;font-size:.88rem;color:var(--mute)}.tog input{margin-top:.25rem}
-#msg{min-height:1.4em;margin:.6rem 0 0;font-size:.92rem;word-break:break-word}
-.banner{background:var(--tint);border-radius:12px;padding:.6rem .8rem;margin-bottom:.8rem;font-size:.9rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}.stats b{display:block;font:800 1.4rem Syne,sans-serif}
-.row{border-top:1px solid var(--line);padding:.6rem 0;font-size:.92rem;word-break:break-word}
-a{color:inherit}.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:.3rem}.bar i{display:block;height:100%;background:var(--sun)}.grp{background:var(--tint);border-radius:12px;padding:.7rem .8rem;margin-bottom:.8rem}[hidden]{display:none!important}
-footer{padding:1.5rem 0 3rem;font-size:.82rem;color:var(--mute)}
+#msg{min-height:1.3em;margin:.5rem 0 0;font-size:.92rem;color:var(--good)}
+details{margin-top:.5rem}summary{cursor:pointer;font-weight:600;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+.tog{display:flex;gap:.5rem;align-items:center;margin-top:.7rem;color:var(--ink)}
+section.s{padding:3.5rem 0 0}
+h2.t{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;font-weight:800;margin-bottom:1.25rem}
+.steps{display:grid;gap:1rem;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--sun);padding-top:.75rem}
+.steps li::before{content:counter(s);font:800 2rem Syne,sans-serif;color:var(--sun);display:block;line-height:1}
+.steps b{display:block;font:700 1.15rem Syne,sans-serif;margin:.3rem 0 .15rem}
+.steps span{color:var(--mute)}
+@media(min-width:48rem){.steps{grid-template-columns:repeat(3,1fr);gap:1.5rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:.85rem;padding-bottom:.4rem}
+td{padding:.55rem 0;border-top:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}
+.tot{display:flex;justify-content:space-between;margin-top:.6rem;font:800 1.2rem Syne,sans-serif}
+.rc{border-left:4px solid var(--sun);padding:.2rem 0 .2rem .7rem;margin-top:.7rem;font-size:.92rem}
+.ref{list-style:none;padding:0;margin:0}.ref li{padding:.7rem 0;border-top:1px solid var(--line)}.ref li:first-child{border-top:0}
+.ref b{font-weight:600}.ref span{display:block;color:var(--mute);font-size:.92rem}
+.lead{color:var(--mute);max-width:34rem;margin:0 0 1.25rem}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--mute);font-size:.88rem}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<div class="top"><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f5b400"/><path d="M0 23Q5 19.5 10 23T20 23T30 23T40 23V40H0Z" fill="#2f6db5"/></svg>float</div><button class="pill" id="connect" type="button">Connect wallet</button></div>
+<header class="hero">
+<div class="wrap">
+<div class="top">
+<a class="brand" href="#top" aria-label="Float home">
+<svg class="coin" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#f5b400"/><path d="M0 23Q5 19.5 10 23T20 23T30 23T40 23V40H0Z" fill="#2f6db5"/></svg>float</a>
+<a class="pill" href="app.html">Open the app</a>
+</div>
+<div class="heroin" id="top">
+<div>
 <h1>Pay in naira.<br><em>Keep your stocks</em> until you do.</h1>
-<p class="lede">Sells only the stock a payment needs, sends exact naira as cNGN, and returns the rest.</p>
-</div></header>
-
-<main class="wrap">
-<div class="card">
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="pay">Pay</button><button role="tab" aria-selected="false" data-tab="req">Request</button><button role="tab" aria-selected="false" data-tab="act">Activity</button></div>
-<div id="banner" class="banner" hidden></div>
-
-<section id="t-pay">
-<div id="group" class="grp" hidden><b>Split payment</b><p class="note" id="gtxt"></p><div class="bar"><i id="gbar" style="width:0%"></i></div></div>
-<div class="amtrow"><span aria-hidden="true">₦</span><input id="amt" class="amt" inputmode="numeric" value="5,000" aria-label="Naira amount"></div>
+<p class="lede">Float turns tokenized stocks on Base into exact naira payments. It sells only what the payment needs and sends the rest back to you.</p>
+<p class="fine">The calculator below is a simulation with illustrative prices. The app itself uses live Base prices.</p>
+</div>
+<div class="slip" id="try">
+<h2>They receive exactly</h2>
+<div class="amtrow"><span aria-hidden="true">₦</span><input id="amt" class="amt" inputmode="numeric" value="50,000" aria-label="Naira amount"></div>
 <div class="chips" id="chips"></div>
-<label for="to">Recipient address</label><input id="to" class="f" placeholder="0x…" spellcheck="false" autocomplete="off">
-<div class="chips" id="recent"></div>
-<label for="memo">Memo (optional)</label><input id="memo" class="f" maxlength="31" placeholder="rent, airtime, school fees">
+<label for="stock">Pay from</label><select id="stock"></select>
+<label for="to">Recipient address</label><input id="to" class="f" value="0xB0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0B0" spellcheck="false" autocomplete="off">
 <dl id="quote"></dl>
-<p class="note" id="mkt"></p>
-<p class="note" id="bal"></p>
-<p class="note">Connecting only shares your public address. Float never asks for unlimited approvals, and never asks you to sign just to connect.</p>
-<label class="tog"><input type="checkbox" id="elig"> I am not a US person, and I am 18 or older.</label>
+<ul class="checks" id="checks"></ul>
 <button class="go" id="go" type="button">Pay</button>
 <p id="msg" role="status" aria-live="polite"></p>
-</section>
-
-<section id="t-req" hidden>
-<p class="note">Ask someone to pay you in naira from their stocks. You get exact cNGN to your wallet.</p>
-<label for="rAmt">Amount in naira</label><input id="rAmt" class="f" inputmode="numeric" value="5,000">
-<label for="rTo">Your wallet address</label><input id="rTo" class="f" placeholder="0x…" spellcheck="false">
-<label for="rN">Split between how many people</label><input id="rN" class="f" inputmode="numeric" value="1">
-<label for="rMemo">What it’s for (single payments)</label><input id="rMemo" class="f" maxlength="31">
-<button class="go" id="mk" type="button">Make payment link</button>
-<p class="note" id="link"></p>
-<button class="pill" id="share" type="button" hidden>Share on WhatsApp</button>
-</section>
-
-<section id="t-act" hidden>
-<div class="stats"><div><b id="sP">0</b><span class="note">payments</span></div><div><b id="sW">0</b><span class="note">wallets</span></div><div><b id="sN">₦0</b><span class="note">paid out</span></div></div>
-<div id="feed" style="margin-top:.8rem"></div>
-</section>
-
-<section id="t-rcp" hidden>
-<p class="note">Payment receipt, read directly from Base</p>
-<h2 class="big" id="rAmtShow" style="font-size:2rem"></h2>
-<dl id="rDl"></dl>
-<p id="rLinks"></p>
-<button class="go" id="rBack" type="button">Make a payment</button>
-</section>
+<details><summary>Change the market</summary>
+<div class="grid2">
+<div><label for="px">Stock price (USD)</label><input id="px" class="f" type="number" min="1" value="180"></div>
+<div><label for="fx">Naira per USD</label><input id="fx" class="f" type="number" min="1" value="1500"></div>
+<div><label for="depth">cNGN pool depth (USD)</label><input id="depth" class="f" type="number" min="1" value="20000"></div>
+<div><label for="tol">Your limit (% extra stock)</label><input id="tol" class="f" type="number" min="0" max="50" value="5"></div>
 </div>
-<footer>Float is an experiment for Base’s Stocks Maxxing Season. Tokenized stocks are not for US persons. Smart contracts can have bugs, so use small amounts. Not financial advice.</footer>
+<label class="tog"><input type="checkbox" id="wk"> Weekend, US markets closed</label>
+<label class="tog"><input type="checkbox" id="pz"> Issuer paused this token</label>
+</details>
+</div>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section class="s">
+<h2 class="t">How a payment works</h2>
+<ol class="steps">
+<li><b>Set the amount in naira</b><span>You type what the other person should get. No converting in your head.</span></li>
+<li><b>Float checks first</b><span>Your price limit, the token’s status and your balance are verified before a single share moves.</span></li>
+<li><b>One transaction</b><span>Just enough stock is sold, the exact naira lands, unused stock comes back, and you get a receipt.</span></li>
+</ol>
+</section>
+
+<section class="s">
+<h2 class="t">Built for how people actually pay</h2>
+<ul class="ref">
+<li><b>Payment requests.</b><span>Share a link on WhatsApp with the amount in naira. Whoever opens it pays from their own stocks in one tap.</span></li>
+<li><b>Split a bill.</b><span>Rent for three people becomes three links and a progress bar that fills as each person pays.</span></li>
+<li><b>Weekend guard.</b><span>US markets close, but these tokens keep trading. Float notices and widens your price limit so payments don’t fail.</span></li>
+<li><b>Receipts anyone can verify.</b><span>Every payment has a page that reads straight from Base, so a landlord can check it without trusting you.</span></li>
+</ul>
+<p style="margin-top:1.5rem"><a class="pill" href="app.html">Open the app</a></p>
+</section>
+
+<section class="s two">
+<div>
+<h2 class="t">Your wallet is your account</h2>
+<p class="lead">There is no sign-up and no password. You sign in with a Base Account passkey, and Float reads your holdings and receipts straight from the chain. We hold nothing, so there is nothing to freeze.</p>
+</div>
+<div class="card">
+<table><thead><tr><th>Holding</th><th>Units</th><th>Value</th></tr></thead><tbody id="port"></tbody></table>
+<div class="tot"><span>Total</span><span id="total"></span></div>
+<div id="rcpts"></div>
+<p class="fine" style="color:var(--mute);margin:.7rem 0 0" id="empty">Sample wallet. Pay above and watch it update.</p>
+</div>
+</section>
+
+<section class="s">
+<h2 class="t">What Float refuses to do</h2>
+<ul class="ref">
+<li><b>Sell past your limit.</b><span>If the swap needs more stock than the limit you set, the payment reverts and nothing is sold.</span></li>
+<li><b>Short-change the recipient.</b><span>The contract measures what arrived. Less than the exact amount undoes the whole payment.</span></li>
+<li><b>Keep your leftovers.</b><span>Anything pulled but not needed goes back to your wallet in the same transaction.</span></li>
+<li><b>Ignore a paused token.</b><span>If the issuer has paused the stock, Float stops before it touches your funds.</span></li>
+</ul>
+</section>
 </main>
+<footer><div class="wrap">Float is an experiment for Base’s Stocks Maxxing Season. Tokenized stocks are not available to US persons. This is not financial advice. <a href="https://github.com/BenCoy09/float">Source code</a></div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-/* After deploying, set float to the FloatLite address and deployBlock to its block number. */
-const CFG={chainId:8453,rpc:"https://mainnet.base.org",explorer:"https://basescan.org",
- float:"",deployBlock:0,
- cngn:"0x46C85152bFe9f96829aA94755D9f915F9B10EF5F",pm:"0x498581ff718922c3f8e6a244956af099b2652b2b",
- v4PoolId:"0x84fa97768196067f0e5aa157709039a3897e219cba3002d9ad38bf44e300fe93",
- stock:{sym:"NVDAc",addr:"0xb20000000000000000000078ee7ce2fE4908108C",pool:"0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",dec:8},
- maxNaira:150000,tol:0.03,tolClosed:0.06};
-const $=id=>document.getElementById(id);
-const ERC20=["function balanceOf(address) view returns (uint256)","function allowance(address,address) view returns (uint256)","function approve(address,uint256) returns (bool)"];
-const FLOAT=["function pay(address,address,uint256,uint256,uint256,bytes32)","event Paid(uint256 indexed id,address indexed payer,address indexed recipient,address stock,uint256 stockUsed,uint256 cngnOut,bytes32 ref)"];
-const A=s=>ethers.getAddress(s.toLowerCase());
-const naira=s=>parseFloat(String(s).replace(/,/g,""))||0;
-const fmtN=n=>"₦"+Math.round(n).toLocaleString("en-NG");
-let user=null,signer=null,quote=null,rpcP=null;
-const rp=()=>rpcP||(rpcP=new ethers.JsonRpcProvider(CFG.rpc,ethers.Network.from(CFG.chainId),{staticNetwork:ethers.Network.from(CFG.chainId)}));
-function say(t,cls){const m=$("msg");m.textContent=t;m.className=cls||""}
-function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
-const short=a=>a.slice(0,6)+"…"+a.slice(-4);
-
-/* ---- tabs ---- */
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));
-  ["pay","req","act"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.tab);
-  if(b.dataset.tab==="act")loadActivity();
-});
-
-/* ---- live quote from onchain pool prices ---- */
-async function getQuote(n){
-  const st=CFG.stock,p=rp();
-  const pm=new ethers.Contract(CFG.pm,["function extsload(bytes32) view returns (bytes32)"],p);
-  const slot=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(["bytes32","uint256"],[CFG.v4PoolId,6]));
-  const s1=Number(BigInt(await pm.extsload(slot))&((1n<<160n)-1n))/2**96;
-  const pool=new ethers.Contract(A(st.pool),["function slot0() view returns (uint160,int24,uint16,uint16,uint16,bool)"],p);
-  const s2=Number((await pool.slot0())[0])/2**96;
-  const usdPerCngn=s1*s1, stockRawPerUsdcRaw=s2*s2;
-  const cngnRaw=Math.round(n*1e6);
-  const stockRaw=cngnRaw*usdPerCngn*1.0015*stockRawPerUsdcRaw*1.005; // pool fees
-  const closed=marketClosed(),tol=closed?CFG.tolClosed:CFG.tol;
-  return{cngnRaw:BigInt(cngnRaw),expected:stockRaw,maxIn:BigInt(Math.ceil(stockRaw*(1+tol))),usd:n*usdPerCngn,rate:1/usdPerCngn,closed};
+const stocks={NVDAc:{bal:2.5},AAPLc:{bal:4},TSLAc:{bal:1.2}},price={NVDAc:1,AAPLc:1.28,TSLAc:1.83};
+const $=id=>document.getElementById(id),sel=$('stock'),nf=n=>'₦'+Math.round(n).toLocaleString('en-NG'),num=id=>parseFloat($(id).value)||0;
+const FEE=.006,WKND=.015;
+Object.keys(stocks).forEach(k=>sel.add(new Option(k,k)));
+[5000,20000,50000,150000].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=nf(v);b.onclick=()=>{$('amt').value=v.toLocaleString('en-US');render()};$('chips').append(b)});
+const px=s=>num('px')*price[s];
+function calc(){
+  const s=sel.value,naira=parseFloat($('amt').value.replace(/,/g,''))||0,usd=naira/num('fx');
+  const fair=usd/px(s),impact=Math.min(.25,usd/Math.max(1,num('depth'))*.5),cost=FEE+impact+($('wk').checked?WKND:0);
+  const actual=fair*(1+cost),maxIn=fair*(1+num('tol')/100),bal=stocks[s].bal,addr=/^0x[0-9a-fA-F]{40}$/.test($('to').value.trim());
+  const checks=[
+    [!$('pz').checked,'Token is not paused','The issuer paused this token, so transfers would fail.'],
+    [addr,'Recipient address is valid','Enter a full 0x address of 42 characters.'],
+    [naira>0,'Amount is above zero','Enter a naira amount.'],
+    [maxIn<=bal,'You hold enough stock','Your limit could pull '+maxIn.toFixed(4)+' '+s+' but you hold '+bal+'.'],
+    [actual<=maxIn,'Price is inside your limit','The swap needs '+((actual/fair-1)*100).toFixed(1)+'% extra stock, above your '+num('tol')+'% limit.']];
+  return{s,naira,actual,maxIn,cost,checks,ok:checks.every(c=>c[0])};
 }
-let qTimer;
-function refresh(){clearTimeout(qTimer);qTimer=setTimeout(async()=>{
-  const n=naira($("amt").value),dl=$("quote");dl.replaceChildren();quote=null;
-  if(!window.ethers){return banner("Could not load the wallet library. Check your connection and reload.")}
-  if(n<=0)return;if(n>CFG.maxNaira){say("Keep payments to "+fmtN(CFG.maxNaira)+" or less while liquidity is thin.","warn");return}
-  try{quote=await getQuote(n);const d=CFG.stock.dec;
-    [["Recipient gets",fmtN(n)+" in cNGN"],["You sell about",(quote.expected/10**d).toFixed(5)+" "+CFG.stock.sym+" (≈ $"+quote.usd.toFixed(2)+")"],["Most it can pull",(Number(quote.maxIn)/10**d).toFixed(5)+" "+CFG.stock.sym],["Rate",fmtN(quote.rate)+" per $1"],["Unused stock","returned to you"]]
-      .forEach(([k,v])=>{dl.append(el("dt",k),el("dd",v))});
-    $("mkt").textContent=quote.closed?"US markets are closed, so prices can swing. Your limit is widened to "+CFG.tolClosed*100+"%.":"US markets are open.";
-    say("");
-  }catch(e){say("Could not read live prices from Base right now. Try again in a moment.","warn")}
-  checkBal();
-},350)}
-
-async function checkBal(){
-  if(!user||!window.ethers)return;
-  try{const t=new ethers.Contract(A(CFG.stock.addr),ERC20,rp());const b=await t.balanceOf(user);
-    $("bal").textContent="Your balance: "+(Number(b)/10**CFG.stock.dec).toFixed(5)+" "+CFG.stock.sym;$("bal").dataset.raw=b.toString()}catch(e){}
+function render(){
+  const c=calc();
+  $('quote').innerHTML=`<dt>Recipient gets</dt><dd><b>${nf(c.naira)}</b> in cNGN</dd><dt>You sell about</dt><dd>${c.actual.toFixed(5)} ${c.s}</dd><dt>Most it can pull</dt><dd>${c.maxIn.toFixed(5)} ${c.s}</dd><dt>Swap cost</dt><dd>${(c.cost*100).toFixed(2)}%</dd>`;
+  $('checks').innerHTML=c.checks.map(k=>`<li class="${k[0]?'':'fail'}"><span class="mark" aria-hidden="true">${k[0]?'✓':'✕'}</span><span>${k[1]}${k[0]?'':'<span class="why">'+k[2]+'</span>'}</span></li>`).join('');
+  $('go').disabled=!c.ok;$('go').textContent=c.ok?'Pay '+nf(c.naira):'Fix the checks to pay';
+  let tot=0;$('port').innerHTML=Object.keys(stocks).map(k=>{const v=stocks[k].bal*px(k)*num('fx');tot+=v;return`<tr><td>${k}</td><td>${stocks[k].bal.toFixed(4)}</td><td>${nf(v)}</td></tr>`}).join('');
+  $('total').textContent=nf(tot);
 }
-
-/* ---- wallet ---- */
-async function connect(){
-  if(!window.ethereum)return say("No wallet found. Open this page inside the Coinbase Wallet or Base app browser, or install a wallet.","warn");
-  try{
-    const bp=new ethers.BrowserProvider(window.ethereum);await bp.send("eth_requestAccounts",[]);
-    try{await bp.send("wallet_switchEthereumChain",[{chainId:"0x"+CFG.chainId.toString(16)}])}catch(e){say("Please switch your wallet to the Base network.","warn");return}
-    signer=await new ethers.BrowserProvider(window.ethereum).getSigner();user=await signer.getAddress();
-    $("connect").textContent=short(user);if(!$("rTo").value)$("rTo").value=user;checkBal();say("")
-  }catch(e){say("Wallet connection was cancelled.","warn")}
-}
-$("connect").onclick=connect;
-
-/* ---- pay ---- */
-async function pay(){
-  if(!CFG.float)return say("Payments switch on once the contract is deployed. Quotes above are live.","warn");
-  if(!user)return connect();
-  if(!$("elig").checked)return say("Please confirm the eligibility box first.","warn");
-  if(!quote)return say("Wait for the quote to load.","warn");
-  let to;try{to=A($("to").value.trim())}catch(e){return say("That recipient address is not valid.","warn")}
-  const go=$("go");go.disabled=true;
-  try{
-    const cn=new ethers.Contract(A(CFG.cngn),["function isBlackListed(address) view returns (bool)"],rp());
-    if(await cn.isBlackListed(to).catch(()=>false)){say("That address is blocked by the cNGN issuer. Use a different wallet.","warn");return}
-    const tok=new ethers.Contract(A(CFG.stock.addr),ERC20,signer),fl=new ethers.Contract(A(CFG.float),FLOAT,signer);
-    if(await tok.balanceOf(user)<quote.maxIn){say("Not enough "+CFG.stock.sym+" for this payment.","warn");return}
-    if(await tok.allowance(user,CFG.float)<quote.maxIn){say("Step 1 of 2: approve the stock in your wallet…");await(await tok.approve(CFG.float,quote.maxIn)).wait()}
-    say("Step 2 of 2: confirm the payment in your wallet…");
-    const memo=$("memo").value.trim(),ref=ethers.encodeBytes32String(memo.slice(0,31));
-    const dl=Math.floor(Date.now()/1000)+900;
-    try{await fl.pay.staticCall(A(CFG.stock.addr),to,quote.cngnRaw,quote.maxIn,dl,ref)}
-    catch(e){say("This payment would fail right now ("+(e.reason||e.shortMessage||"the price may have moved")+"). Nothing was sold. Try again in a moment.","warn");return}
-    const tx=await fl.pay(A(CFG.stock.addr),to,quote.cngnRaw,quote.maxIn,dl,ref);
-    say("Sent. Waiting for Base to confirm…");const rc=await tx.wait();
-    saveRecent(to);say("Paid. The recipient has their naira. ","ok");$("msg").append(Object.assign(el("a","View receipt"),{href:CFG.explorer+"/tx/"+rc.hash,target:"_blank",rel:"noopener"}));
-    $("msg").append(document.createTextNode(" "),Object.assign(el("a","Share receipt page"),{href:location.origin+location.pathname+"#r="+rc.hash,target:"_blank",rel:"noopener"}));
-    checkBal();loadGroup();
-  }catch(e){say(e.code==="ACTION_REJECTED"?"You cancelled in your wallet. Nothing was sold.":"The payment did not go through. Nothing was sold. If the price moved, try again.","warn")}
-  finally{go.disabled=false}
-}
-$("go").onclick=pay;
-
-/* ---- recent payees ---- */
-const getRecent=()=>{try{return JSON.parse(localStorage.getItem("float.recent")||"[]")}catch(e){return[]}};
-function saveRecent(a){try{localStorage.setItem("float.recent",JSON.stringify([a,...getRecent().filter(x=>x!==a)].slice(0,3)))}catch(e){}drawRecent()}
-function drawRecent(){const r=$("recent");r.replaceChildren();getRecent().forEach(a=>{const b=el("button",short(a),"chip");b.type="button";b.onclick=()=>{$("to").value=a};r.append(b)})}
-
-/* ---- payment requests (link carries amount, recipient, memo) ---- */
-$("mk").onclick=()=>{
-  let to;try{to=A($("rTo").value.trim())}catch(e){return $("link").textContent="Enter your wallet address first."}
-  const total=naira($("rAmt").value),n=Math.max(1,Math.min(20,parseInt($("rN").value)||1));
-  const memo=n>1?"split:"+Math.random().toString(36).slice(2,10):$("rMemo").value.slice(0,31);
-  const d=btoa(JSON.stringify({a:total,t:to,m:memo,n}));
-  const url=location.origin+location.pathname+"#pay="+encodeURIComponent(d);
-  $("link").textContent=(n>1?"Each person pays "+fmtN(Math.ceil(total/n))+". ":"")+url;$("share").hidden=false;
-  $("share").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent((n>1?"Your share is "+fmtN(Math.ceil(total/n))+" of "+fmtN(total)+". ":"Please pay me "+fmtN(total)+". ")+"Pay from your stocks on Float: "+url),"_blank");
+$('go').onclick=()=>{
+  const c=calc();if(!c.ok)return;
+  stocks[c.s].bal=+(stocks[c.s].bal-c.actual).toFixed(8);
+  const id='0x'+Array.from({length:10},()=>Math.floor(Math.random()*16).toString(16)).join(''),d=document.createElement('div');
+  d.className='rc';d.innerHTML=`<b>${nf(c.naira)}</b> sent to ${$('to').value.slice(0,6)}…${$('to').value.slice(-4)}<br>Sold ${c.actual.toFixed(5)} ${c.s}, ${(c.maxIn-c.actual).toFixed(5)} returned. Simulated ${id}…`;
+  $('rcpts').prepend(d);$('empty').hidden=true;$('msg').textContent='Paid. See your wallet below.';render();
 };
-function readLink(){const m=location.hash.match(/^#pay=(.+)$/);if(!m)return;
-  try{const d=JSON.parse(atob(decodeURIComponent(m[1]))),n=Math.max(1,Math.min(20,+d.n||1)),share=Math.ceil(Number(d.a)/n);
-    $("amt").value=share.toLocaleString("en-US");$("to").value=A(d.t);$("memo").value=String(d.m||"").slice(0,31);
-    if(n>1){window.grp={total:Number(d.a),n,to:A(d.t),memo:String(d.m)};$("group").hidden=false;
-      $("gtxt").textContent="Your share is "+fmtN(share)+" of "+fmtN(d.a)+", split "+n+" ways.";loadGroup()}}catch(e){}}
-async function loadGroup(){const g=window.grp;if(!g||!CFG.float)return;
-  try{const fl=new ethers.Contract(A(CFG.float),FLOAT,rp()),ref=ethers.encodeBytes32String(g.memo);
-    const logs=(await fl.queryFilter(fl.filters.Paid(null,null,g.to),CFG.deployBlock)).filter(l=>l.args.ref===ref);
-    const ppl=new Set();let sum=0n;logs.forEach(l=>{sum+=l.args.cngnOut;ppl.add(l.args.payer)});
-    $("gbar").style.width=Math.min(100,Number(sum)/1e6/g.total*100)+"%";
-    $("gtxt").textContent=fmtN(Number(sum)/1e6)+" of "+fmtN(g.total)+" paid by "+ppl.size+" of "+g.n+" people"}catch(e){}}
-
-/* ---- US market hours (weekday 9:30 to 16:00 New York time; holidays not handled) ---- */
-function marketClosed(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-  const g=t=>p.find(x=>x.type===t).value,wd=g("weekday"),mins=(+g("hour")%24)*60+ +g("minute");return wd==="Sat"||wd==="Sun"||mins<570||mins>=960}
-
-/* ---- shareable receipt page, verified against our own contract ---- */
-async function showReceipt(h){
-  document.querySelector(".tabs").hidden=true;["pay","req","act"].forEach(t=>$("t-"+t).hidden=true);$("t-rcp").hidden=false;
-  $("rBack").onclick=()=>{location.hash="";location.reload()};
-  try{if(!CFG.float)throw 0;const p=rp(),rc=await p.getTransactionReceipt(h);if(!rc)throw 0;
-    const itf=new ethers.Interface(FLOAT);let ev=null;
-    for(const l of rc.logs){if(l.address.toLowerCase()!==CFG.float.toLowerCase())continue;try{const x=itf.parseLog(l);if(x&&x.name==="Paid"){ev=x;break}}catch(e){}}
-    if(!ev)throw 0;const blk=await p.getBlock(rc.blockNumber);let m="";try{m=ethers.decodeBytes32String(ev.args.ref)}catch(e){}
-    $("rAmtShow").textContent=fmtN(Number(ev.args.cngnOut)/1e6)+" paid";
-    [["From",short(ev.args.payer)],["To",short(ev.args.recipient)],["For",m||"-"],["Stock sold",(Number(ev.args.stockUsed)/10**CFG.stock.dec).toFixed(5)+" "+CFG.stock.sym],["When",new Date(blk.timestamp*1000).toLocaleString()]].forEach(([k,v])=>$("rDl").append(el("dt",k),el("dd",v)));
-    $("rLinks").append(Object.assign(el("a","Verify on Basescan"),{href:CFG.explorer+"/tx/"+h,target:"_blank",rel:"noopener"}))
-  }catch(e){$("rAmtShow").textContent="Receipt not found"}}
-
-/* ---- public activity: live proof of usage ---- */
-async function loadActivity(){
-  const feed=$("feed");feed.replaceChildren();
-  if(!CFG.float)return feed.append(el("p","No payments yet. Activity appears after deploy.","note"));
-  try{const fl=new ethers.Contract(A(CFG.float),FLOAT,rp()),logs=await fl.queryFilter(fl.filters.Paid(),CFG.deployBlock);
-    const w=new Set();let tot=0n;logs.forEach(l=>{w.add(l.args.payer);tot+=l.args.cngnOut});
-    $("sP").textContent=logs.length;$("sW").textContent=w.size;$("sN").textContent=fmtN(Number(tot)/1e6);
-    logs.slice(-10).reverse().forEach(l=>{const r=el("div",null,"row");let m="";try{m=ethers.decodeBytes32String(l.args.ref)}catch(e){}
-      r.append(document.createTextNode(fmtN(Number(l.args.cngnOut)/1e6)+" from "+short(l.args.payer)+" to "+short(l.args.recipient)+(m?" for "+m:"")+" "));
-      r.append(Object.assign(el("a","tx"),{href:CFG.explorer+"/tx/"+l.transactionHash,target:"_blank",rel:"noopener"}));feed.append(r)});
-  }catch(e){feed.append(el("p","Could not load activity right now.","note"))}
-}
-
-/* ---- init ---- */
-function banner(t){const b=$("banner");b.textContent=t;b.hidden=!t}
-[5000,20000,50000,150000].forEach(v=>{const b=el("button",fmtN(v),"chip");b.type="button";b.onclick=()=>{$("amt").value=v.toLocaleString("en-US");refresh()};$("chips").append(b)});
-$("amt").addEventListener("input",refresh);
-if(!CFG.float)banner("Preview: quotes are live from Base. Payments switch on after the contract is deployed.");
-const rm=location.hash.match(/^#r=(0x[0-9a-fA-F]{64})$/);
-if(window.ethers&&rm){showReceipt(rm[1])}
-else if(window.ethers){drawRecent();readLink();refresh()}
-else banner("Could not load the wallet library. Check your connection and reload.");
+['amt','to','px','fx','depth','tol','wk','pz','stock'].forEach(i=>$(i).addEventListener('input',()=>{$('msg').textContent='';render()}));
+render();
 </script>
 </body>
 </html>
