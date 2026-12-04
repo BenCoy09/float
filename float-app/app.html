@@ -164,14 +164,23 @@ async function checkBal(){
 }
 
 /* ---- wallet ---- */
+function walletHelp(){
+  const b=$("banner");b.hidden=false;b.replaceChildren(document.createTextNode("No wallet found in this browser. Open Float inside your wallet: "));
+  const u=location.href.split("#")[0],cb=el("a","Coinbase Wallet"),mm=el("a","MetaMask");
+  cb.href="https://go.cb-w.com/dapp?cb_url="+encodeURIComponent(u);mm.href="https://metamask.app.link/dapp/"+u.replace(/^https?:\/\//,"");
+  b.append(cb,document.createTextNode(" or "),mm,document.createTextNode("."));b.scrollIntoView({block:"center"})}
 async function connect(){
-  if(!window.ethereum)return say("No wallet found. Open this page inside the Coinbase Wallet or Base app browser, or install a wallet.","warn");
+  if(!window.ethereum)return walletHelp();
   try{
     const bp=new ethers.BrowserProvider(window.ethereum);await bp.send("eth_requestAccounts",[]);
-    try{await bp.send("wallet_switchEthereumChain",[{chainId:"0x"+CFG.chainId.toString(16)}])}catch(e){say("Please switch your wallet to the Base network.","warn");return}
+    try{await bp.send("wallet_switchEthereumChain",[{chainId:HEX}])}
+    catch(e){const c=e.code||(e.error&&e.error.code);
+      if(c===4902){await bp.send("wallet_addEthereumChain",[{chainId:HEX,chainName:"Base",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:[CFG.rpc],blockExplorerUrls:[CFG.explorer]}])}
+      else{banner("Please switch your wallet to the Base network, then tap Connect again.");return}}
     signer=await new ethers.BrowserProvider(window.ethereum).getSigner();user=await signer.getAddress();
-    $("connect").textContent=short(user);if(!$("rTo").value)$("rTo").value=user;checkBal();say("")
-  }catch(e){say("Wallet connection was cancelled.","warn")}
+    $("connect").textContent=short(user);if(!$("rTo").value)$("rTo").value=user;
+    banner(CFG.float?"":"Preview: quotes are live from Base. Payments switch on after the contract is deployed.");checkBal();say("")
+  }catch(e){banner("Could not connect: "+(e.shortMessage||e.message||"cancelled")+". If you are in Safari or Chrome, open Float inside your wallet app.")}
 }
 $("connect").onclick=connect;
 
