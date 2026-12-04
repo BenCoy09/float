@@ -295,6 +295,8 @@ function banner(t){const b=$("banner");b.textContent=t;b.hidden=!t}
 [5000,20000,50000,150000].forEach(v=>{const b=el("button",fmtN(v),"chip");b.type="button";b.onclick=()=>{$("amt").value=v.toLocaleString("en-US");refresh()};$("chips").append(b)});
 $("amt").addEventListener("input",refresh);
 if(!CFG.float)banner("Preview: quotes are live from Base. Payments switch on after the contract is deployed.");
+/* contract link */
+if(CFG.float){const ft=document.querySelector("footer"),cp=el("p","Contract: ");cp.append(Object.assign(el("a",short(CFG.float)),{href:CFG.explorer+"/address/"+CFG.float,target:"_blank",rel:"noopener"}));ft.prepend(cp)}
 const rm=location.hash.match(/^#r=(0x[0-9a-fA-F]{64})$/);
 if(window.ethers&&rm){showReceipt(rm[1])}
 else if(window.ethers){drawRecent();readLink();refresh()}

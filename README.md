@@ -1,43 +1,80 @@
 # Float
 
-**Plan: build `FloatLite` first** (src/FloatLite.sol, the payer signs each payment). `Float.sol` (spend permissions + stored policy) is the stretch goal for recurring payments.
+**Pay an exact naira amount straight from your tokenized stocks on Base.**
 
-Pay an exact naira (cNGN) amount straight from a tokenized stock on Base. Non-custodial, no token.
+Built for Base's Stocks Maxxing Season, Programmable Stock Markets track.
+Live app: https://float-one-tau.vercel.app
 
-## How it works
-1. The account owner calls `setPolicy` (max rate, period cap and per-payment cap in cNGN, period) and `setPayee` on `Float`.
-2. The owner signs a Coinbase Spend Permission whose `spender` is the `Float` contract.
-3. Anyone can call `pay(permission, recipient, cngnOut, deadline)`. In one transaction it checks the policy,
-   pulls up to `maxIn` stock, swaps exactly `cngnOut` cNGN to the recipient, refunds the unused stock, and emits `Paid`.
+## The problem
+Someone in Nigeria holds tokenized stocks because the naira keeps losing value. Rent, school fees and suppliers are still due in naira.
+Today that means selling, swapping, off-ramping and guessing the exchange rate, usually selling more than needed.
 
-## Pre-commit checks (revert before funds move)
-deadline, spender, policy exists, payee allowlisted, token not paused, per-payment cap and period cap in naira, max rate (stock per naira). `previewPay` gives UIs the worst-case pull and remaining cap.
-Post-swap: stock used <= maxIn, recipient balance rose by >= cngnOut.
+## What Float does
+You type the naira amount. One transaction:
+1. pulls up to a maximum amount of your stock (your price limit),
+2. buys exactly the naira amount in cNGN (a naira stablecoin) for the recipient,
+3. pays for it by selling just enough stock,
+4. returns every unused token to you and logs a receipt.
 
-## Status
-- Ran: `node model/check.js` (offline model of the cap/rate math) passes.
-- NOT run: `forge build` / `forge test` / deploy. Written without network access, so treat the Solidity as a first draft.
+It is non-custodial. Float holds nothing between transactions and has no token.
 
-## Setup
+```mermaid
+sequenceDiagram
+  participant U as Payer wallet
+  participant F as FloatLite
+  participant A as Adapter
+  participant V as Uniswap v4 (cNGN/USDC)
+  participant P as Aerodrome pool (stock/USDC)
+  U->>F: pay(stock, recipient, naira amount, max stock)
+  F->>A: swapExactOut
+  A->>V: buy exact cNGN for the recipient (USDC owed)
+  A->>P: sell stock for exactly that USDC
+  A->>V: settle the USDC
+  A-->>F: unused stock
+  F-->>U: refund and receipt
 ```
-git init && forge install OpenZeppelin/openzeppelin-contracts foundry-rs/forge-std
-forge test -vv
-node model/check.js
+
+## What is in the app
+- Live quotes read from onchain pool prices, no backend.
+- Payment requests: share a link with an amount, the payer opens it and pays.
+- Split a bill: one total, several links, a progress bar that fills as people pay.
+- Weekend guard: US markets close while these tokens keep trading, so the price limit widens and the app says why.
+- Receipt pages that read straight from Base, checked against the Float contract.
+- Public activity feed with payment, wallet and total counts.
+- One-tap approve and pay in wallets that support batched calls, and a Builder Code hook for attribution.
+
+## Proof so far
+- 11 unit tests pass (`forge test`).
+- Full path tested on a Base mainnet fork: N50,000 paid in one transaction from about 0.2354 NVDAc, with the unused 0.2646 NVDAc returned. Gas about 534K.
+- Route liquidity at the time of testing: NVDAc/USDC on Aerodrome about $1.9M, cNGN/USDC on Uniswap v4 about $81K.
+- Mainnet deployment and real payments: see the Activity tab in the app and the devlog for dated entries.
+
+## Contracts
+| Contract | Role |
+|---|---|
+| `src/FloatLite.sol` | Entry point. Pulls stock, calls the adapter, checks delivery, refunds, emits the receipt. |
+| `src/StockToCngnAdapter.sol` | Exact-output route: stock to USDC (Aerodrome pool) to cNGN (Uniswap v4). |
+| `src/Float.sol` | Earlier spend-permission design, kept for recurring payments later. |
+
+Addresses are listed here after deployment: FloatLite (pending), Adapter (pending).
+
+## Run it
 ```
+git clone --recurse-submodules https://github.com/BenCoy09/float
+cd float && forge test -vv && node model/check.js
+```
+Fork test (needs Foundry): run `anvil --fork-url https://mainnet.base.org --port 8545`, then `bash script/fork.sh`.
 
-## Kill tests (do first, on an anvil fork of Base)
-1. Does `SpendPermissionManager` (0xf85210B21cC50302F477BA56686d2019dC9b67Ad per CDP docs) pull a B20 stock from a Base Account?
-2. Confirm the `spend` ABI (recipient vs msg.sender) against the deployed contract.
-3. Confirm the B20 pause/policy interface; `IB20Pausable` is an assumption.
-4. Find a real stock -> USDC -> cNGN route with depth at $5-$50, then write the `ISwapAdapter` for it.
-5. Check B20 multiplier handling so `maxRate` and balances reflect shares correctly.
-6. Check Nigeria eligibility for Coinbase tokenized stocks.
+## Honest limits
+- Not audited. Use small amounts.
+- Only NVDAc is wired up. Each stock needs its own pool registered.
+- The cNGN pool is thin, so payments are capped at N150,000 in the app.
+- Stock and cNGN issuers can freeze or blacklist addresses, and Float cannot override that.
+- Tokenized stocks are not for US persons. The app asks users to confirm eligibility.
+See `THREAT_MODEL.md`.
 
-## Still to build
-Swap adapter (after test 4), front end (Base Account SDK), Builder Code on every tx, threat model.
+## Roadmap
+Recurring payments with spend permissions, gas sponsorship, more stocks, a Base Mini App.
 
-## Known limits
-- The permission allowance is consumed by `maxIn`, not by the amount actually used (the rest is refunded).
-- `maxRate` goes stale as price moves, so the UI must prompt a refresh.
-- Anyone can trigger a payment, but only to payees the account allowlisted and within its caps.
-- Block US users in the front end (contest rules).
+## Devlog
+See `DEVLOG.md`.

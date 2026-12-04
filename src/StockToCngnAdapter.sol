@@ -54,6 +54,12 @@ contract StockToCngnAdapter is ISwapAdapter {
         aeroPool[stock] = pool;
     }
 
+    /// Give up control for good once the stock pools are registered. After this nobody can change them.
+    function renounceOwner() external {
+        require(msg.sender == owner, "owner");
+        owner = address(0);
+    }
+
     struct Ctx { address stock; uint256 out; uint256 maxIn; address to; }
 
     function swapExactOut(address tokenIn, address tokenOut, uint256 amountOut, uint256 maxIn, address to)

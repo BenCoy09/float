@@ -17,6 +17,7 @@ contract DeployLite is Script {
         vm.startBroadcast();
         StockToCngnAdapter a = new StockToCngnAdapter(pm, usdc, cngn);
         a.setStock(stock, pool);
+        a.renounceOwner();
         FloatLite f = new FloatLite(ISwapAdapter(address(a)), IERC20(cngn));
         vm.stopBroadcast();
         console.log("Adapter", address(a));
